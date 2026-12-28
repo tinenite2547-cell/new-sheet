@@ -701,6 +701,8 @@
 
     /* [จุดที่ปรับแก้ 2] ลด padding รอบรูปจาก 14px เหลือ 6px เพื่อให้รูปปกใหญ่เต็มกรอบ */
     .card-art img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -1742,12 +1744,18 @@
           </select>
           <select class="select-control" id="grade" aria-label="เลือกระดับชั้น">
             <option value="all">ทุกระดับชั้น</option>
+            <option value="p4">ป.4</option>
+            <option value="m13">มัธยมศึกษาตอนต้น</option>
             <option value="m1">ม.1 / เข้า ม.1</option>
             <option value="m2">ม.2</option>
             <option value="m3">ม.3</option>
+            <option value="m46">มัธยมศึกษาตอนปลาย</option>
             <option value="m4">ม.4 / เข้า ม.4</option>
             <option value="m5">ม.5</option>
             <option value="m6">ม.6</option>
+            <option value="secondary">มัธยมศึกษาทุกชั้น</option>
+            <option value="a2b1">อังกฤษระดับ A2–B1</option>
+            <option value="teachers">ครูและผู้สอนพิเศษ</option>
             <option value="entrance">สอบเข้ามหาวิทยาลัย / TGAT–TPAT</option>
             <option value="Te">ครูผู้ช่วย</option>
             <option value="police">สอบตำรวจ</option>
@@ -1989,6 +1997,106 @@
     // สามารถเพิ่มรายการแบบเดียวกันใน array นี้ได้เรื่อย ๆ โดยไม่แก้ HTML การ์ด
     // ================================================================
     const EXTRA_FREE_WORKSHEETS = [
+      {id:"free-m1-advanced-math",subject:"math",grade:"m1",title:"คณิตศาสตร์ 3 วิชา (Advanced)",
+        description:"สรุปคณิตศาสตร์พื้นฐาน, MLP Mathematics และ Intensive Math พร้อมตัวอย่างและโจทย์ประยุกต์ 300 ข้อ",level:"ระดับสูง",units:79,unitLabel:"หน้า",
+        topics:["เศษส่วนและทศนิยม", "อัตราส่วนและสถิติ", "เลขยกกำลัง"],
+        downloadUrl:"worksheets/m1-advanced-math.pdf",coverUrl:"worksheets/m1-advanced-math.webp",
+        previewImages:["worksheets/m1-advanced-math.webp","worksheets/m1-advanced-math-sample.webp"]},
+      {id:"free-english-self-introduction-for-teachers",subject:"english",grade:"teachers",title:"Hello, I Teach Math! แนะนำตัวกับนักเรียนต่างชาติ",
+        description:"ฝึกพูดและเขียนแนะนำตัว บอกวิชาที่สอนและวิธีสอน พร้อมบทสนทนาและแบบฝึกหัด 10 ข้อ",level:"พื้นฐาน",units:12,unitLabel:"หน้า",
+        topics:["แนะนำตัว", "ภาษาอังกฤษสำหรับครู", "การสนทนา"],
+        downloadUrl:"worksheets/english-self-introduction-for-teachers.pdf",coverUrl:"worksheets/english-self-introduction-for-teachers.webp",
+        previewImages:["worksheets/english-self-introduction-for-teachers.webp","worksheets/english-self-introduction-for-teachers-sample.webp"]},
+      {id:"free-m1-2d-3d-geometry",subject:"math",grade:"m1",title:"รูปเรขาคณิตสองมิติและสามมิติ",
+        description:"ฝึกจำแนกรูปเรขาคณิต หาหน้าตัด วาดภาพมองสามด้าน และนับลูกบาศก์",level:"พื้นฐาน–ปานกลาง",units:23,unitLabel:"หน้า",
+        topics:["รูปสองมิติ", "รูปสามมิติ", "หน้าตัด", "ภาพมองสามด้าน"],
+        downloadUrl:"worksheets/m1-2d-3d-geometry.pdf",coverUrl:"worksheets/m1-2d-3d-geometry.webp",
+        previewImages:["worksheets/m1-2d-3d-geometry.webp","worksheets/m1-2d-3d-geometry-sample.webp"]},
+      {id:"free-english-gerund",subject:"english",grade:"secondary",title:"Gerund: เข้าใจ Verb-ing และใช้ให้ถูกต้อง",
+        description:"เรียนรู้หน้าที่ของ Gerund เปรียบเทียบกับ to-infinitive และฝึกใช้กับประโยคภาษาอังกฤษ 250 ข้อ",level:"พื้นฐาน–ปานกลาง",units:40,unitLabel:"หน้า",
+        topics:["Gerund", "Verb-ing", "to-infinitive", "ไวยากรณ์"],
+        downloadUrl:"worksheets/english-gerund.pdf",coverUrl:"worksheets/english-gerund.webp",
+        previewImages:["worksheets/english-gerund.webp","worksheets/english-gerund-sample.webp"]},
+      {id:"free-m4-entrance-math-bank",subject:"math",grade:"m4",gradeLabel:"สอบเข้า ม.4",title:"คลังโจทย์คณิตศาสตร์สอบเข้า ม.4 (MWIT / KVIS / จภฯ / วมว.)",
+        description:"รวมโจทย์ฝึกสอบเข้าโรงเรียนและโครงการวิทยาศาสตร์ พร้อมพื้นที่ทดและรายการแหล่งอ้างอิงท้ายเล่ม",level:"ระดับสูง",units:33,unitLabel:"หน้า",
+        topics:["สอบเข้า ม.4", "MWIT", "KVIS", "จภฯ", "วมว."],
+        downloadUrl:"worksheets/m4-entrance-math-bank.pdf",coverUrl:"worksheets/m4-entrance-math-bank.webp",
+        previewImages:["worksheets/m4-entrance-math-bank.webp","worksheets/m4-entrance-math-bank-sample.webp"]},
+      {id:"free-pre-m2-math",subject:"math",grade:"m2",gradeLabel:"เตรียมขึ้น ม.2",title:"คณิตศาสตร์เตรียมขึ้น ม.2",
+        description:"ทบทวนสมการ อัตราส่วนและร้อยละ คู่อันดับและกราฟ และพหุนาม พร้อมตัวอย่างและแบบฝึกหัด",level:"พื้นฐาน–ปานกลาง",units:33,unitLabel:"หน้า",
+        topics:["สมการ", "อัตราส่วนและร้อยละ", "คู่อันดับและกราฟ", "พหุนาม"],
+        downloadUrl:"worksheets/pre-m2-math.pdf",coverUrl:"worksheets/pre-m2-math.webp",
+        previewImages:["worksheets/pre-m2-math.webp","worksheets/pre-m2-math-sample.webp"]},
+      {id:"free-m4-entrance-math-hard",subject:"math",grade:"m4",gradeLabel:"สอบเข้า ม.4",title:"ตะลุยโจทย์คณิตศาสตร์สอบเข้า ม.4 ระดับยาก",
+        description:"แนวข้อสอบคณิตศาสตร์ 30 ข้อ ครอบคลุมพีชคณิต เรขาคณิต และโจทย์ประยุกต์ พร้อมเฉลย",level:"ยาก",units:19,unitLabel:"หน้า",
+        topics:["สอบเข้า ม.4", "พีชคณิต", "พหุนาม", "เรขาคณิต"],
+        downloadUrl:"worksheets/m4-entrance-math-hard.pdf",coverUrl:"worksheets/m4-entrance-math-hard.webp",
+        previewImages:["worksheets/m4-entrance-math-hard.webp","worksheets/m4-entrance-math-hard-sample.webp"]},
+      {id:"free-upper-secondary-probability",subject:"math",grade:"m46",title:"ความน่าจะเป็น ม.ปลาย",
+        description:"เรียนหลักการนับ ความน่าจะเป็นแบบมีเงื่อนไข ตัวแปรสุ่ม และการแจกแจงทวินาม",level:"พื้นฐาน–ระดับสูง",units:94,unitLabel:"หน้า",
+        topics:["หลักการนับ", "ความน่าจะเป็น", "เบย์", "ตัวแปรสุ่ม", "ทวินาม"],
+        downloadUrl:"worksheets/upper-secondary-probability.pdf",coverUrl:"worksheets/upper-secondary-probability.webp",
+        previewImages:["worksheets/upper-secondary-probability.webp","worksheets/upper-secondary-probability-sample.webp"]},
+      {id:"free-m2-congruence",subject:"math",grade:"m2",title:"ความเท่ากันทุกประการ",
+        description:"บทเรียนเรขาคณิต 9 หัวข้อ พร้อมแบบฝึกหัด 90 ข้อ เรื่องคู่สมนัย เงื่อนไข และการพิสูจน์",level:"พื้นฐาน–ปานกลาง",units:31,unitLabel:"หน้า",
+        topics:["ความเท่ากันทุกประการ", "สามเหลี่ยม", "คู่สมนัย", "พิสูจน์"],
+        downloadUrl:"worksheets/m2-congruence.pdf",coverUrl:"worksheets/m2-congruence.webp",
+        previewImages:["worksheets/m2-congruence.webp","worksheets/m2-congruence-sample.webp"]},
+      {id:"free-m4-real-numbers",subject:"math",grade:"m4",title:"จำนวนจริง ม.4",
+        description:"สรุปคณิตศาสตร์เพิ่มเติมเรื่องระบบจำนวนจริง พร้อมแบบฝึกหัดและแนวข้อสอบกลางภาค",level:"พื้นฐาน–ปานกลาง",units:67,unitLabel:"หน้า",
+        topics:["จำนวนจริง", "จำนวนตรรกยะ", "อสมการ", "ค่าสัมบูรณ์"],
+        downloadUrl:"worksheets/m4-real-numbers.pdf",coverUrl:"worksheets/m4-real-numbers.webp",
+        previewImages:["worksheets/m4-real-numbers.webp","worksheets/m4-real-numbers-sample.webp"]},
+      {id:"free-lower-secondary-math-foundation-test",subject:"math",grade:"m13",title:"แบบทดสอบพื้นฐานคณิตศาสตร์ ม.ต้น",
+        description:"ข้อสอบปรนัย 420 ข้อ จาก 14 เรื่อง แบ่ง 3 ระดับ สำหรับทบทวนคณิตศาสตร์ ม.1–ม.3",level:"ง่าย–ยาก",units:121,unitLabel:"หน้า",
+        topics:["คณิตศาสตร์ ม.ต้น", "แบบทดสอบพื้นฐาน", "ปรนัย"],
+        downloadUrl:"worksheets/lower-secondary-math-foundation-test.pdf",coverUrl:"worksheets/lower-secondary-math-foundation-test.webp",
+        previewImages:["worksheets/lower-secondary-math-foundation-test.webp","worksheets/lower-secondary-math-foundation-test-sample.webp"]},
+      {id:"free-alevel-math-foundation-test",subject:"math",grade:"m46",title:"แบบทดสอบพื้นฐาน A-Level คณิต 1 และคณิต 2",
+        description:"ข้อสอบอัตนัย 540 ข้อ จาก 18 เรื่อง พร้อมพื้นที่แสดงวิธีคิดสำหรับเตรียมสอบ A-Level",level:"ง่าย–ปานกลาง",units:115,unitLabel:"หน้า",
+        topics:["A-Level", "คณิต 1", "คณิต 2", "อัตนัย"],
+        downloadUrl:"worksheets/alevel-math-foundation-test.pdf",coverUrl:"worksheets/alevel-math-foundation-test.webp",
+        previewImages:["worksheets/alevel-math-foundation-test.webp","worksheets/alevel-math-foundation-test-sample.webp"]},
+      {id:"free-bilingual-stories",subject:"english",grade:"a2b1",title:"Little Tales, Big Lessons: นิทานภาษาอังกฤษ 13 เรื่อง",
+        description:"ฝึกอ่านนิทานภาษาอังกฤษ 13 เรื่อง พร้อมคำแปลไทย คำอ่าน คำศัพท์ และข้อคิดท้ายเรื่อง",level:"พื้นฐาน–ปานกลาง",units:28,unitLabel:"หน้า",
+        topics:["นิทานสองภาษา", "ฝึกอ่าน", "คำศัพท์", "CEFR A2–B1"],
+        downloadUrl:"worksheets/bilingual-stories.pdf",coverUrl:"worksheets/bilingual-stories.webp",
+        previewImages:["worksheets/bilingual-stories.webp","worksheets/bilingual-stories-sample.webp"]},
+      {id:"free-plane-geometry-polygons",subject:"math",grade:"secondary",title:"เรขาคณิต: สามเหลี่ยม สี่เหลี่ยม และรูปหลายเหลี่ยม",
+        description:"บทเรียนเรขาคณิตระนาบ 16 หัวข้อ พร้อม 96 ตัวอย่างและแบบฝึกหัด 480 ข้อ",level:"พื้นฐาน–ระดับสูง",units:114,unitLabel:"หน้า",
+        topics:["สามเหลี่ยม", "สี่เหลี่ยม", "รูปหลายเหลี่ยม", "กฎไซน์และกฎโคไซน์"],
+        downloadUrl:"worksheets/plane-geometry-polygons.pdf",coverUrl:"worksheets/plane-geometry-polygons.webp",
+        previewImages:["worksheets/plane-geometry-polygons.webp","worksheets/plane-geometry-polygons-sample.webp"]},
+      {id:"free-upper-secondary-basic-statistics",subject:"math",grade:"m46",title:"สถิติเบื้องต้น",
+        description:"สรุปค่ากลาง ตำแหน่ง และการกระจายของข้อมูล พร้อมตัวอย่างและแบบฝึกหัด",level:"พื้นฐาน–ปานกลาง",units:15,unitLabel:"หน้า",
+        topics:["ค่าเฉลี่ย", "มัธยฐาน", "ฐานนิยม", "เปอร์เซ็นไทล์", "การกระจาย"],
+        downloadUrl:"worksheets/upper-secondary-basic-statistics.pdf",coverUrl:"worksheets/upper-secondary-basic-statistics.webp",
+        previewImages:["worksheets/upper-secondary-basic-statistics.webp","worksheets/upper-secondary-basic-statistics-sample.webp"]},
+      {id:"free-lower-secondary-equations",subject:"math",grade:"m13",title:"สมการ ม.ต้น",
+        description:"เรียนสมการพื้นฐาน ระบบสมการ และสมการกำลังสอง พร้อม 51 ตัวอย่างและแบบฝึกหัด 252 ข้อ",level:"พื้นฐาน–ปานกลาง",units:94,unitLabel:"หน้า",
+        topics:["สมการเชิงเส้น", "ระบบสมการ", "สมการกำลังสอง"],
+        downloadUrl:"worksheets/lower-secondary-equations.pdf",coverUrl:"worksheets/lower-secondary-equations.webp",
+        previewImages:["worksheets/lower-secondary-equations.webp","worksheets/lower-secondary-equations-sample.webp"]},
+      {id:"free-series-atlas",subject:"math",grade:"m46",title:"อนุกรม (Series Atlas)",
+        description:"บทเรียน 15 บท ตั้งแต่ลำดับและสัญลักษณ์ซิกมาไปจนถึงอนุกรมอนันต์ พร้อมตัวอย่างและแบบฝึกหัด",level:"พื้นฐาน–ระดับสูง",units:228,unitLabel:"หน้า",
+        topics:["ลำดับ", "อนุกรม", "ซิกมา", "อนุกรมอนันต์"],
+        downloadUrl:"worksheets/series-atlas.pdf",coverUrl:"worksheets/series-atlas.webp",
+        previewImages:["worksheets/series-atlas.webp","worksheets/series-atlas-sample.webp"]},
+      {id:"free-m1-basic-geometric-constructions",subject:"math",grade:"m1",title:"เรขาคณิตและการสร้างพื้นฐาน",
+        description:"รู้จักจุด เส้น และมุม พร้อมฝึกใช้วงเวียนกับสันตรงสร้างรูปเรขาคณิตทีละขั้น",level:"พื้นฐาน–ปานกลาง",units:47,unitLabel:"หน้า",
+        topics:["มุม", "วงเวียน", "สันตรง", "การสร้างเรขาคณิต"],
+        downloadUrl:"worksheets/m1-basic-geometric-constructions.pdf",coverUrl:"worksheets/m1-basic-geometric-constructions.webp",
+        previewImages:["worksheets/m1-basic-geometric-constructions.webp","worksheets/m1-basic-geometric-constructions-sample.webp"]},
+      {id:"free-p4-numbers-over-100000",subject:"math",grade:"p4",title:"จำนวนที่มากกว่า 100,000 (หลักสูตรนานาชาติ)",
+        description:"คณิตศาสตร์ ป.4 เรื่องค่าประจำหลัก การเขียนรูปกระจาย การเปรียบเทียบ และการปัดเศษ พร้อมโจทย์สองภาษา",level:"พื้นฐาน–ปานกลาง",units:33,unitLabel:"หน้า",
+        topics:["Grade 4", "Numbers Greater Than 100,000", "ค่าประจำหลัก", "การปัดเศษ"],
+        downloadUrl:"worksheets/p4-numbers-over-100000.pdf",coverUrl:"worksheets/p4-numbers-over-100000.webp",
+        previewImages:["worksheets/p4-numbers-over-100000.webp","worksheets/p4-numbers-over-100000-sample.webp"]},
+      {id:"free-police-exam-math-review",subject:"math",grade:"police",title:"แบบทดสอบทบทวนคณิตศาสตร์เตรียมสอบตำรวจ",
+        description:"แบบทดสอบ 140 ข้อพร้อมเฉลย ครอบคลุมการคำนวณ สมการ สถิติ ความน่าจะเป็น และมิติสัมพันธ์",level:"พื้นฐาน–ปานกลาง",units:63,unitLabel:"หน้า",
+        topics:["สอบตำรวจ", "คำนวณพื้นฐาน", "สมการ", "สถิติ", "มิติสัมพันธ์"],
+        downloadUrl:"worksheets/police-exam-math-review.pdf",coverUrl:"worksheets/police-exam-math-review.webp",
+        previewImages:["worksheets/police-exam-math-review.webp","worksheets/police-exam-math-review-sample.webp"]},
       {id:"free-fractions",subject:"math",grade:"m1",title:"เศษส่วนและจำนวนคละ",description:"ทบทวนการบวก ลบ คูณ หารเศษส่วนและจำนวนคละ",topics:["เศษส่วน","จำนวนคละ","การคำนวณ"],level:"พื้นฐาน",downloadUrl:"เศษส่วน.pdf",coverUrl:"frac1.jpeg"},
       {id:"free-integers",subject:"math",grade:"m1",title:"จำนวนเต็มและเส้นจำนวน",description:"ฝึกเปรียบเทียบจำนวนเต็มและคำนวณจำนวนบวกกับจำนวนลบ",topics:["จำนวนเต็ม","เส้นจำนวน","จำนวนลบ"],level:"พื้นฐาน",downloadUrl:"",coverUrl:""},
       {id:"free-ratio",subject:"math",grade:"m2",title:"อัตราส่วนและร้อยละ",description:"ฝึกอัตราส่วน สัดส่วน ร้อยละ และโจทย์ประยุกต์",topics:["อัตราส่วน","สัดส่วน","ร้อยละ"],level:"พื้นฐาน–ปานกลาง",downloadUrl:"อัตราส่วนร้อยละ.pdf",coverUrl:"ratio.jpeg"},
@@ -2010,12 +2118,13 @@
       {id:"free-thai-reading",subject:"thai",grade:"m2",title:"ภาษาไทย การอ่านจับใจความ",description:"ฝึกแยกใจความสำคัญ ข้อเท็จจริง และข้อคิดเห็น",topics:["ภาษาไทย","การอ่านจับใจความ","ข้อเท็จจริง"],level:"พื้นฐาน",downloadUrl:"",coverUrl:""},
       {id:"free-civics",subject:"social",grade:"m3",title:"สังคมศึกษา หน้าที่พลเมือง",description:"ทบทวนสิทธิ หน้าที่ และการอยู่ร่วมกันในสังคม",topics:["สังคมศึกษา","หน้าที่พลเมือง","สิทธิ"],level:"พื้นฐาน",downloadUrl:"",coverUrl:""}
     ];
-    // จำนวนข้อยังไม่ระบุ เพราะรายการเหล่านี้เป็นการ์ดเตรียมเพิ่มไฟล์ ไม่ใช่ PDF ที่สร้างแล้ว
+    // การ์ดที่แนบ PDF แล้วระบุจำนวนหน้า ส่วนรายการที่รอแนบไฟล์เว้นจำนวนไว้
     const newFreeCards = EXTRA_FREE_WORKSHEETS.map(item=>({
       type:"free",units:null,unitLabel:"ข้อ",price:0,previewImages:[],...item
     }));
-    // แทรกหลัง 6 ใบงานเดิม ก่อนการ์ดชุดข้อสอบ ไม่แก้หรือลบข้อมูลเดิม
-    ITEMS.splice(6,0,...newFreeCards);
+    // แสดงสื่อที่พร้อมดาวน์โหลดก่อนรายการที่รอแนบ PDF
+    ITEMS.unshift(...newFreeCards.filter(item=>item.downloadUrl));
+    ITEMS.push(...newFreeCards.filter(item=>!item.downloadUrl));
 
     // ================================================================
     // 3) ตัวอย่างข้อสอบแยกวิชา — แก้ PDF และรูปตรงนี้
@@ -2073,7 +2182,13 @@
 
 
     const SUBJECTS = {math:"คณิตศาสตร์",science:"วิทยาศาสตร์",english:"ภาษาอังกฤษ",thai:"ภาษาไทย",social:"สังคมศึกษา",reasoning:"คิดวิเคราะห์",police:"ข้อสอบตำรวจ 6 วิชา",aptitude:"TGAT / TPAT",all:"คณิต วิทย์ อังกฤษ",Alevel:"math1 math2 eng science",T:"คิดวิเคราะห์ ข้าราชการที่ดี อังกฤษ"};
-    const GRADES = {m1:"ม.1",m2:"ม.2",m3:"ม.3",m4:"ม.4",m5:"ม.5",m6:"ม.6",m13:"ม.ต้น",m46:"ม.ปลาย",entrance:"เข้ามหาวิทยาลัย",Te:"สอบราชการ",police:"สอบตำรวจ"};
+    const GRADES = {p4:"ป.4",m1:"ม.1",m2:"ม.2",m3:"ม.3",m4:"ม.4",m5:"ม.5",m6:"ม.6",m13:"ม.ต้น",m46:"ม.ปลาย",secondary:"ม.ต้น–ม.ปลาย",a2b1:"A2–B1",teachers:"ครูและผู้สอนพิเศษ",entrance:"เข้ามหาวิทยาลัย",Te:"สอบราชการ",police:"สอบตำรวจ"};
+    const GRADE_GROUPS = {
+      m13:["m1","m2","m3"],
+      m46:["m4","m5","m6"],
+      secondary:["m1","m2","m3","m4","m5","m6"]
+    };
+    const gradeName = item => item.gradeLabel || GRADES[item.grade];
     const ICONS = {math:"grid",science:"science",english:"english",reasoning:"logic",thai:"thai",social:"social",police:"police",aptitude:"aptitude"};
     const state = {mode:"all",query:"",subject:"all",grade:"all",sort:"latest"};
     const $ = id => document.getElementById(id);
@@ -2102,9 +2217,9 @@
     function cardArt(item){
       const cover=safeUrl(item.coverUrl);
       const sticker=item.type==="paid"?`<div class="book-sticker">${formatQuantity(item)}<span>ดูรายละเอียดแยกวิชา</span></div>`:"";
-      if(cover) return `<div class="card-art ${esc(item.subject)}"><span class="card-art-label">${item.type==="free"?"FREE PDF":"EXAM SET"}</span><img src="${esc(cover)}" alt="ปก ${esc(item.title)}" loading="lazy" onerror="this.style.visibility='hidden'">${sticker}</div>`;
+      if(cover) return `<div class="card-art ${esc(item.subject)}"><span class="card-art-label">${item.type==="free"?"FREE PDF":"EXAM SET"}</span><img src="${esc(cover)}" alt="${item.type==="free"?"หน้าตัวอย่าง":"ปก"} ${esc(item.title)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">${sticker}</div>`;
       const glyph=ICONS[item.subject]||"book";
-      if(item.type==="free") return `<div class="card-art ${esc(item.subject)} placeholder-art"><span class="card-art-label">WORKSHEET / PDF</span><div class="mini-sheet"><div class="paper-topline"></div><strong>${esc(item.title)}</strong><span>${esc(GRADES[item.grade])} · ${esc(SUBJECTS[item.subject])}</span><div class="mini-sheet-line"></div>${icon(glyph)}<span>หัวข้อ: ${esc(item.topics?.[0]||"ฝึกทบทวน")}</span><div class="mini-sheet-line"></div><span class="sheet-foot">${item.downloadUrl?"พร้อมเปิดไฟล์ PDF":"เตรียมแนบไฟล์ PDF"}</span></div></div>`;
+      if(item.type==="free") return `<div class="card-art ${esc(item.subject)} placeholder-art"><span class="card-art-label">WORKSHEET / PDF</span><div class="mini-sheet"><div class="paper-topline"></div><strong>${esc(item.title)}</strong><span>${esc(gradeName(item))} · ${esc(SUBJECTS[item.subject])}</span><div class="mini-sheet-line"></div>${icon(glyph)}<span>หัวข้อ: ${esc(item.topics?.[0]||"ฝึกทบทวน")}</span><div class="mini-sheet-line"></div><span class="sheet-foot">${item.downloadUrl?"พร้อมเปิดไฟล์ PDF":"เตรียมแนบไฟล์ PDF"}</span></div></div>`;
       const grade=item.bookLabel||(item.grade==="gp"?"ก.พ.":`เข้า ${GRADES[item.grade].replace("เข้า ","")}`);
       return `<div class="card-art ${esc(item.subject)}"><span class="card-art-label">EXAM PRACTICE / PDF</span><div class="book ${esc(item.subject)}"><div><div class="book-kicker">PRACTICE & LEARN</div><strong>${esc(item.bookTitle||SUBJECTS[item.subject])}</strong><span>${esc(grade)}</span></div>${icon(glyph)}<div class="book-footer">ฝึกคิด • ทบทวน • เตรียมพร้อม</div></div>${sticker}</div>`;
     }
@@ -2112,12 +2227,24 @@
     function card(item){
       const awaitingPdf=item.type==="free"&&!item.downloadUrl;
       const unitText=item.units==null?"รอเพิ่มไฟล์":formatQuantity(item);
-      return `<article class="resource-card">${cardArt(item)}<div class="card-body"><div class="tag-row"><span class="tag ${item.type}">${item.type==="free"?"แจกฟรี":"ชุดข้อสอบ"}</span>${awaitingPdf?'<span class="tag pending">รอเพิ่ม PDF</span>':""}<span class="tag">${esc(SUBJECTS[item.subject])} · ${esc(GRADES[item.grade])}</span></div><h3>${esc(item.title)}</h3><p class="card-description">${esc(item.description)}</p><div class="card-meta"><span>${icon("file")}${unitText}</span><span>${icon("book")}${esc(item.level)}</span></div><div class="card-bottom">${item.type==="free"?(awaitingPdf?`<span class="pending-price">${icon("file")}ยังไม่แนบ PDF</span>`:`<span class="free-price">${icon("check")}ดาวน์โหลดฟรี</span>`):`<span class="price">฿${item.price}<small>/ ${esc(item.priceUnit||"วิชา")}</small></span>`}<button class="button ${item.type==="free"?"secondary":"primary"} small" data-open="${esc(item.id)}" aria-label="ดูรายละเอียด ${esc(item.title)}">${item.type==="free"?"ดูใบงาน":"ดูรายละเอียด"}${icon("arrow")}</button></div></div></article>`;
+      return `<article class="resource-card">${cardArt(item)}<div class="card-body"><div class="tag-row"><span class="tag ${item.type}">${item.type==="free"?"แจกฟรี":"ชุดข้อสอบ"}</span>${awaitingPdf?'<span class="tag pending">รอเพิ่ม PDF</span>':""}<span class="tag">${esc(SUBJECTS[item.subject])} · ${esc(gradeName(item))}</span></div><h3>${esc(item.title)}</h3><p class="card-description">${esc(item.description)}</p><div class="card-meta"><span>${icon("file")}${unitText}</span><span>${icon("book")}${esc(item.level)}</span></div><div class="card-bottom">${item.type==="free"?(awaitingPdf?`<span class="pending-price">${icon("file")}ยังไม่แนบ PDF</span>`:`<span class="free-price">${icon("check")}ดาวน์โหลดฟรี</span>`):`<span class="price">฿${item.price}<small>/ ${esc(item.priceUnit||"วิชา")}</small></span>`}<button class="button ${item.type==="free"?"secondary":"primary"} small" data-open="${esc(item.id)}" aria-label="ดูรายละเอียด ${esc(item.title)}">${item.type==="free"?"ดูใบงาน":"ดูรายละเอียด"}${icon("arrow")}</button></div></div></article>`;
+    }
+
+    function matchesGrade(itemGrade, selectedGrade){
+      if(selectedGrade==="all"||itemGrade===selectedGrade)return true;
+      const itemGrades=GRADE_GROUPS[itemGrade]||[itemGrade];
+      const selectedGrades=GRADE_GROUPS[selectedGrade]||[selectedGrade];
+      return itemGrades.some(grade=>selectedGrades.includes(grade));
     }
 
     function filteredItems(){
       const query=state.query.trim().toLocaleLowerCase("th");
-      const items=ITEMS.filter(item=>(state.mode==="all"||item.type===state.mode)&&(state.subject==="all"||item.subject===state.subject)&&(state.grade==="all"||item.grade===state.grade)&&`${item.title} ${item.description} ${SUBJECTS[item.subject]} ${GRADES[item.grade]} ${item.topics.join(" ")}`.toLocaleLowerCase("th").includes(query));
+      const items=ITEMS.filter(item=>
+        (state.mode==="all"||item.type===state.mode)&&
+        (state.subject==="all"||item.subject===state.subject)&&
+        matchesGrade(item.grade,state.grade)&&
+        `${item.title} ${item.description} ${SUBJECTS[item.subject]} ${gradeName(item)} ${item.topics.join(" ")}`.toLocaleLowerCase("th").includes(query)
+      );
       if(state.sort!=="latest")items.sort((a,b)=>state.sort==="priceAsc"?a.price-b.price:b.price-a.price);
       return items;
     }
@@ -2125,7 +2252,7 @@
     function render(){
       const items=filteredItems(), free=items.filter(x=>x.type==="free"), paid=items.filter(x=>x.type==="paid");
       const compact=state.mode==="all"&&!state.query.trim()&&state.subject==="all"&&state.grade==="all"&&state.sort==="latest";
-      // หน้าแรกแสดงใบงานฟรี 6 ใบ และชุดข้อสอบ 6 ชุด; กดดูทั้งหมดเพื่อแสดงใบงานฟรีครบ 26 ใบ
+      // หน้าแรกแสดงใบงานฟรี 6 รายการและชุดข้อสอบ 6 ชุด
       $("free-grid").innerHTML=(compact?free.slice(0,6):free).map(card).join("");
       $("paid-grid").innerHTML=(compact?paid.slice(0,6):paid).map(card).join("");
       $("free-group").hidden=free.length===0;
@@ -2421,7 +2548,7 @@
         </div>
         <div class="preview-panel" id="preview-media"></div><p class="preview-label" id="preview-caption"></p>
       </div><div class="dialog-details"><div class="tag-row"><span class="tag ${item.type}">${item.type==="free"?"ใบงานฟรี":"ชุดข้อสอบ"}</span><span class="tag">${item.type==="paid"?subjects.length+" วิชา":esc(SUBJECTS[item.subject])}</span></div><h2 id="dialog-title">${esc(item.title)}</h2><p class="dialog-description">${esc(item.description)}</p>
-        ${subjectOptions}<div class="detail-facts"><div class="fact"><span>ระดับชั้น</span>${esc(GRADES[item.grade])}</div><div class="fact"><span>ระดับความยาก</span>${esc(item.level)}</div><div class="fact"><span>จำนวน</span>${item.units==null?"ยังไม่ระบุ":formatQuantity(item)}</div><div class="fact"><span>รูปแบบไฟล์</span>${item.type==="free"&&!download?"PDF (รอแนบไฟล์)":"PDF"}</div></div><div class="dialog-price">${item.type==="free"?"ฟรี":`฿${item.price} <small>/ ${esc(item.priceUnit||"วิชา")}</small>`}</div><div class="dialog-actions">${item.type==="free"?(download?`<a class="button primary" href="${esc(download)}" target="_blank" rel="noopener noreferrer">${icon("download")}เปิดไฟล์ PDF</a>`:`<button class="button primary" disabled>${icon("download")}ดาวน์โหลด PDF</button>`):`<a class="button line" href="${esc(lineUrl)}" target="_blank" rel="noopener noreferrer">${icon("chat")}สั่งซื้อ LINE</a><a class="button facebook" href="${esc(CONFIG.facebookUrl)}" target="_blank" rel="noopener noreferrer">${icon("facebook")}สั่งซื้อ Facebook</a><button class="button secondary" id="copy-order">${icon("copy")}คัดลอกชื่อชุด</button>`}</div><p class="dialog-footnote">${item.type==="free"?(download?"เปิดไฟล์ PDF เพื่อบันทึกหรือพิมพ์ใบงาน":"รายการตัวอย่างนี้ยังไม่ได้เพิ่มไฟล์ PDF"):`คัดลอกข้อความด้านล่าง แล้วส่งให้ร้านใน LINE หรือ Facebook`}</p>${item.type==="paid"?`<textarea class="order-message" id="order-message" readonly aria-label="ข้อความสั่งซื้อ">${esc(message)}</textarea>`:""}</div>`;
+        ${subjectOptions}<div class="detail-facts"><div class="fact"><span>ระดับชั้น</span>${esc(gradeName(item))}</div><div class="fact"><span>ระดับความยาก</span>${esc(item.level)}</div><div class="fact"><span>จำนวน</span>${item.units==null?"ยังไม่ระบุ":formatQuantity(item)}</div><div class="fact"><span>รูปแบบไฟล์</span>${item.type==="free"&&!download?"PDF (รอแนบไฟล์)":"PDF"}</div></div><div class="dialog-price">${item.type==="free"?"ฟรี":`฿${item.price} <small>/ ${esc(item.priceUnit||"วิชา")}</small>`}</div><div class="dialog-actions">${item.type==="free"?(download?`<a class="button primary" href="${esc(download)}" target="_blank" rel="noopener noreferrer">${icon("download")}เปิดไฟล์ PDF</a>`:`<button class="button primary" disabled>${icon("download")}ดาวน์โหลด PDF</button>`):`<a class="button line" href="${esc(lineUrl)}" target="_blank" rel="noopener noreferrer">${icon("chat")}สั่งซื้อ LINE</a><a class="button facebook" href="${esc(CONFIG.facebookUrl)}" target="_blank" rel="noopener noreferrer">${icon("facebook")}สั่งซื้อ Facebook</a><button class="button secondary" id="copy-order">${icon("copy")}คัดลอกชื่อชุด</button>`}</div><p class="dialog-footnote">${item.type==="free"?(download?"เปิดไฟล์ PDF เพื่อบันทึกหรือพิมพ์ใบงาน":"รายการตัวอย่างนี้ยังไม่ได้เพิ่มไฟล์ PDF"):`คัดลอกข้อความด้านล่าง แล้วส่งให้ร้านใน LINE หรือ Facebook`}</p>${item.type==="paid"?`<textarea class="order-message" id="order-message" readonly aria-label="ข้อความสั่งซื้อ">${esc(message)}</textarea>`:""}</div>`;
       initPreview(item,subjects);
       const copy=$("copy-order");
       if(copy)copy.addEventListener("click",async()=>{
