@@ -710,6 +710,12 @@
       transition: transform .35s cubic-bezier(0.16, 1, 0.3, 1);
       filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.12));
     }
+    .card-art.worksheet-art img {
+      padding: 0;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .card-art.poster-art img { padding: 0; }
     .resource-card:hover .card-art img {
       transform: scale(1.04);
     }
@@ -1155,6 +1161,14 @@
       font-size: 14px;
       color: var(--muted);
     }
+    .product-details-list {
+      margin: 10px 0 16px;
+      padding-inline-start: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .product-details-list li + li { margin-top: 4px; }
+    #book-edition { width: 100%; margin-top: 6px; }
     .detail-facts {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1657,7 +1671,7 @@
       <nav class="nav" id="main-nav" aria-label="เมนูหลัก">
         <a href="#home" class="active" data-nav="home">หน้าแรก</a>
         <a href="#catalog" data-nav="free">ใบงานฟรี</a>
-        <a href="#catalog" data-nav="paid">ชุดข้อสอบ</a>
+        <a href="#catalog" data-nav="paid">ข้อสอบและหนังสือ</a>
         <a href="#howto" data-nav="howto">วิธีสั่งซื้อ</a>
       </nav>
       <div class="header-actions">
@@ -1677,7 +1691,7 @@
           <p>รวมใบงานและแบบฝึกหัดสำหรับครู นักเรียน และผู้ปกครอง เลือกเรื่องที่อยากเรียน แล้วเริ่มฝึกไปด้วยกัน</p>
           <div class="hero-actions">
             <a href="#catalog" class="button primary" data-browse="free"><svg class="icon"><use href="#i-download"/></svg>เลือกใบงานฟรี</a>
-            <a href="#catalog" class="button secondary" data-browse="paid">เลือกซื้อชุดข้อสอบ<svg class="icon"><use href="#i-arrow"/></svg></a>
+            <a href="#catalog" class="button secondary" data-browse="paid">เลือกซื้อข้อสอบและหนังสือ<svg class="icon"><use href="#i-arrow"/></svg></a>
           </div>
           <div class="hero-note"><svg class="icon"><use href="#i-check"/></svg>ดูตัวอย่างก่อนเลือก • ไฟล์ PDF คมชัด • เปิดอ่านหรือพิมพ์ได้ทันที</div>
         </div>
@@ -1719,7 +1733,7 @@
       <div class="catalog-heading">
         <div>
           <h2 id="catalog-title">วันนี้อยากฝึกเรื่องอะไร?</h2>
-          <p>ค้นหาใบงานฟรี หรือเลือกชุดข้อสอบเข้มข้นที่เหมาะกับคุณ</p>
+          <p>ค้นหาใบงานฟรี ชุดข้อสอบเตรียมสอบ และไฟล์หนังสือคณิตศาสตร์</p>
         </div>
         <span class="sample-label">อัปเดตเนื้อหาพร้อมใช้</span>
       </div>
@@ -1736,7 +1750,9 @@
             <option value="math">คณิตศาสตร์</option>
             <option value="science">วิทยาศาสตร์</option>
             <option value="english">ภาษาอังกฤษ</option>
-            <option value="reasoning">คิดวิเคราะห์ / ก.พ.</option>
+            <option value="reasoning">คิดวิเคราะห์</option>
+            <option value="gp">ข้อสอบ ก.พ.</option>
+            <option value="T">ข้อสอบครูผู้ช่วย</option>
             <option value="thai">ภาษาไทย</option>
             <option value="social">สังคมศึกษา</option>
             <option value="police">ข้อสอบตำรวจ</option>
@@ -1744,7 +1760,11 @@
           </select>
           <select class="select-control" id="grade" aria-label="เลือกระดับชั้น">
             <option value="all">ทุกระดับชั้น</option>
+            <option value="p36">ป.3–ป.6</option>
+            <option value="p3">ป.3</option>
             <option value="p4">ป.4</option>
+            <option value="p5">ป.5</option>
+            <option value="p6">ป.6</option>
             <option value="m13">มัธยมศึกษาตอนต้น</option>
             <option value="m1">ม.1 / เข้า ม.1</option>
             <option value="m2">ม.2</option>
@@ -1766,7 +1786,7 @@
           <div class="mode-tabs" aria-label="ประเภทสื่อ">
             <button class="mode-tab" data-mode="all" aria-pressed="true">ทั้งหมด</button>
             <button class="mode-tab" data-mode="free" aria-pressed="false">ใบงานฟรี</button>
-            <button class="mode-tab" data-mode="paid" aria-pressed="false">ชุดข้อสอบ</button>
+            <button class="mode-tab" data-mode="paid" aria-pressed="false">ข้อสอบและหนังสือ</button>
           </div>
           <select class="sort-control" id="sort" aria-label="เรียงรายการ">
             <option value="latest">เรียง: รายการแนะนำ</option>
@@ -1788,8 +1808,8 @@
 
       <div class="catalog-group" id="paid-group">
         <div class="group-heading">
-          <div class="group-title"><h2>ชุดข้อสอบเตรียมสอบ</h2><span class="count-tag" id="paid-count"></span></div>
-          <button class="text-button" id="see-paid">ดูชุดข้อสอบทั้งหมด<svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="group-title"><h2>ชุดข้อสอบและหนังสือ</h2><span class="count-tag" id="paid-count"></span></div>
+          <button class="text-button" id="see-paid">ดูข้อสอบและหนังสือทั้งหมด<svg class="icon"><use href="#i-arrow"/></svg></button>
         </div>
         <div class="card-grid" id="paid-grid"></div>
       </div>
@@ -1864,7 +1884,7 @@
         </div>
         <div class="footer-links">
           <a href="#catalog" data-browse="free">ใบงานฟรี</a>
-          <a href="#catalog" data-browse="paid">ชุดข้อสอบ</a>
+          <a href="#catalog" data-browse="paid">ข้อสอบและหนังสือ</a>
           <a href="#howto">วิธีสั่งซื้อ</a>
           <a data-line-link target="_blank" rel="noopener noreferrer">LINE: <span data-line-id></span></a>
           <a data-facebook-link target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -1951,7 +1971,39 @@
         "mat7.jpeg"
       ],topics:["หาdet","เมทริกซ์จัตุรัส","การประยุกต์ใช้"]},
 
-      // --- หมวดชุดข้อสอบ (ใส่ชื่อไฟล์รูปภาพปกตรง coverUrl: "...") ---
+      // --- หมวดชุดข้อสอบและหนังสือ ---
+      {id:"paid-primary-math-books",type:"paid",productKind:"book",subject:"math",grade:"p36",
+       title:"ไฟล์หนังสือคณิตศาสตร์ ป.3–ป.6",
+       description:"ครบเทอม 1 และเทอม 2 พร้อมตัวอย่าง แบบฝึกหัด ข้อสอบท้ายเทอม และเฉลยทั้งเล่ม",
+       level:"พื้นฐาน · ประยุกต์ · ท้าทาย",units:8,unitLabel:"เล่ม",price:50,priceUnit:"เทอม",
+       coverUrl:"covers/primary-math-p3-p6.webp",coverIsPoster:true,previewImages:[],
+       editions:["ป.3","ป.4","ป.5","ป.6"].flatMap(grade=>[1,2].map(term=>`${grade} เทอม ${term}`)),
+       details:[
+         "ตัวอย่าง 260–330 ข้อต่อเทอม และแบบฝึกหัด 1,000–1,400 ข้อต่อเทอม",
+         "ข้อสอบท้ายเทอม 100 ข้อ พร้อมเฉลยทั้งเล่มในส่วนท้าย",
+         "มีโจทย์ภาษาอังกฤษและศัพท์อังกฤษที่ควรรู้"
+       ],
+       topics:["คณิตศาสตร์ประถม","ป.3","ป.4","ป.5","ป.6","เทอม 1","เทอม 2","โจทย์ภาษาอังกฤษ"]},
+
+      {id:"paid-civil-service",type:"paid",subject:"gp",grade:"gp",title:"แนวข้อสอบ ก.พ. ภาค ก",
+       description:"ครบ 3 วิชา วิชาละ 500 ข้อ รวม 1,500 ข้อ พร้อมเฉลยละเอียด หลักการคิด และภาพประกอบ",
+       level:"เตรียมสอบ ก.พ. ภาค ก",units:1500,unitLabel:"ข้อ",price:90,priceUnit:"ชุด",
+       coverUrl:"covers/civil-service-part-a.webp",coverIsPoster:true,previewImages:[],
+       topics:["ก.พ.","การคิดวิเคราะห์","ภาษาอังกฤษ","ความรู้และลักษณะการเป็นข้าราชการที่ดี"]},
+
+      {id:"paid-police",type:"paid",subject:"police",grade:"police",
+       title:"ข้อสอบตำรวจ อำนวยการ–ปราบปราม",
+       description:"ครบ 7 วิชา วิชาละ 300 ข้อ รวม 2,100 ข้อ พร้อมเฉลยละเอียด",
+       level:"เตรียมสอบตำรวจ",units:2100,unitLabel:"ข้อ",price:90,priceUnit:"ชุด",
+       coverUrl:"covers/police-administration-suppression.webp",coverIsPoster:true,previewImages:[],
+       topics:["กฎหมาย","ความสามารถทั่วไป","คอมพิวเตอร์","งานสารบรรณ","ภาษาไทย","ภาษาอังกฤษ","สังคม วัฒนธรรม และจริยธรรม","อำนวยการ","ปราบปราม"]},
+
+      {id:"paid-m4-math",type:"paid",subject:"T",grade:"Te",title:"แนวข้อสอบครูผู้ช่วย ภาค ก",
+       description:"ข้าราชการที่ดี คิดวิเคราะห์ และทักษะภาษาอังกฤษ วิชาละ 500 ข้อ รวม 1,500 ข้อ พร้อมเฉลยละเอียด",
+       level:"เตรียมสอบครูผู้ช่วย",units:1500,unitLabel:"ข้อ",price:90,priceUnit:"วิชา",
+       coverUrl:"covers/teacher-assistant-part-a.webp",coverIsPoster:true,previewImages:[],
+       topics:["ครูผู้ช่วย","ภาค ก","ข้าราชการที่ดี","คิดวิเคราะห์","ทักษะภาษาอังกฤษ"]},
+
       {id:"paid-m1-math",type:"paid",subject:"all",grade:"m1",title:"เตรียมสอบเข้า ม.1",description:"ง่าย100ข้อ ปานกลาง100ข้อ ยาก100ข้อ พร้อมเฉลยละเอียด",level:"ง่าย–ยาก",units:300,unitLabel:"ข้อ",price:30,downloadUrl:"",
       coverUrl:"exam m1.jpg", // <-- ใส่ชื่อไฟล์ปกหนังสือตรงนี้ เช่น "cover-math-m1.jpg"
       previewImages:[],topics:["จำนวนและการคำนวณ","เศษส่วน อัตราส่วน และร้อยละ","เรขาคณิตและโจทย์ปัญหา"]},
@@ -1964,20 +2016,6 @@
       coverUrl:"alevel.jpg", // <-- ใส่ชื่อไฟล์ปกหนังสือตรงนี้
       previewImages:[],topics:["สิ่งมีชีวิตและสิ่งแวดล้อม","สารและสมบัติของสาร","แรง พลังงาน และโลก"]},
       
-      {id:"paid-m4-math",type:"paid",subject:"T",grade:"Te",title:"ครูผู้ช่วย",description:"ข้าราชการที่ดี คิดวิเคราะห์ อังกฤษ วิชาละ500ข้อ",level:"แนวข้อสอบ",units:1500,unitLabel:"ข้อ",price:70,downloadUrl:"",
-      coverUrl:"ครูผู้ช่วย.jpg", // <-- ใส่ชื่อไฟล์ปกหนังสือตรงนี้
-      previewImages:[],topics:["สมการและพหุนาม","เรขาคณิตและทฤษฎีบทพีทาโกรัส","สถิติและความน่าจะเป็น"]},
-
-      // ★ การ์ดใหม่ 1: ตำรวจอำนวยการ/ปราบปราม (6 วิชา วิชาละ 300 ข้อ รวม 1,800 ข้อ)
-      // หากมีภาพปกจริง ให้ระบุ coverUrl:"police-cover.jpg"
-      {id:"paid-police", type:"paid", subject:"police",grade:"police",
-       title:"ข้อสอบตำรวจ อำนวยการ / ปราบปราม",
-       description:"ครบ 6 วิชา วิชาละ 300 ข้อ รวม 1,800 ข้อ พร้อมเฉลยละเอียด",
-       level:"เตรียมสอบตำรวจ",units:1800,unitLabel:"ข้อ",price:75,priceUnit:"ชุด",
-       bookTitle:"POLICE EXAM",bookLabel:"6 วิชา • 1,800 ข้อ",
-       downloadUrl:"",coverUrl:"Police Exam Prep Infographic Poster.png",previewImages:[],
-       topics:["ความสามารถทั่วไป","ภาษาไทย","คอมพิวเตอร์","งานสารบรรณ","กฎหมาย","ภาษาอังกฤษ","อำนวยการ","ปราบปราม"]},
-
       // ★ การ์ดใหม่ 2: TGAT1-3 + TPAT1, 3, 5 (6 วิชา วิชาละ 500 ข้อ)
       // ราคา 70 บาท/วิชา ไม่ใช่ราคารวมทั้งชุด
       {id:"paid-tgat-tpat", type:"paid",subject:"aptitude",grade:"entrance",
@@ -2153,21 +2191,24 @@
         {name:"ภาษาอังกฤษ", subjectKey:"english", pdfUrl:"aleveleng.pdf", previewImages:[]},
         {name:"วิทยาศาสตร์", subjectKey:"science", pdfUrl:"alevelวิทย์.pdf", previewImages:[]}
       ],
-      "paid-m4-math": [ // ครูผู้ช่วย
-        {name:"ข้าราชการที่ดี", subjectKey:"reasoning", pdfUrl:"ครูผู้ช่วยข้าราชการที่ดี.pdf", previewImages:[]},
-        {name:"คิดวิเคราะห์", subjectKey:"reasoning", pdfUrl:"ครูผู้ช่วยคิดวิเคราะห์.pdf", previewImages:[]},
-        {name:"ภาษาอังกฤษ", subjectKey:"english", pdfUrl:"ครูผู้ช่วยอังกฤษ.pdf", previewImages:[]}
+      "paid-m4-math": [
+        {name:"ข้าราชการที่ดี",subjectKey:"reasoning",units:500,pdfUrl:"ครูผู้ช่วยข้าราชการที่ดี.pdf"},
+        {name:"คิดวิเคราะห์",subjectKey:"reasoning",units:500,pdfUrl:"ครูผู้ช่วยคิดวิเคราะห์.pdf"},
+        {name:"ทักษะภาษาอังกฤษ",subjectKey:"english",units:500,pdfUrl:"ครูผู้ช่วยอังกฤษ.pdf"}
       ],
-      // ★ แก้ pdfUrl และ previewImages ตรงรายการวิชาของการ์ดใหม่ทั้งสองใบ
-      // ตัวอย่าง: pdfUrl:"samples/police-law.pdf", previewImages:["images/law-1.jpg"]
-      // ตอนนี้เว้นว่างโดยตั้งใจ เพราะยังไม่ได้แนบไฟล์ภาพหรือ PDF ตัวอย่างมาด้วย
       "paid-police": [
-        {name:"ความสามารถทั่วไป",subjectKey:"reasoning",pdfUrl:"ความสามารถทั่วไป.pdf",previewImages:[]},
-        {name:"ภาษาไทย",subjectKey:"thai",pdfUrl:"ไทย.pdf",previewImages:[]},
-        {name:"คอมพิวเตอร์",subjectKey:"police",pdfUrl:"คอม.pdf",previewImages:[]},
-        {name:"งานสารบรรณ",subjectKey:"police",pdfUrl:"สารบรรณ.pdf",previewImages:[]},
-        {name:"กฎหมาย",subjectKey:"police",pdfUrl:"กฎหมาย.pdf",previewImages:[]},
-        {name:"ภาษาอังกฤษ",subjectKey:"english",pdfUrl:"อังกฤษ.pdf",previewImages:[]}
+        {name:"กฎหมาย",subjectKey:"police",units:300,pdfUrl:"กฎหมาย.pdf"},
+        {name:"ความสามารถทั่วไป",subjectKey:"reasoning",units:300,pdfUrl:"ความสามารถทั่วไป.pdf"},
+        {name:"คอมพิวเตอร์ (IT)",subjectKey:"police",units:300,pdfUrl:"คอม.pdf"},
+        {name:"งานสารบรรณ",subjectKey:"police",units:300,pdfUrl:"สารบรรณ.pdf"},
+        {name:"ภาษาไทย",subjectKey:"thai",units:300,pdfUrl:"ไทย.pdf"},
+        {name:"ภาษาอังกฤษ",subjectKey:"english",units:300,pdfUrl:"อังกฤษ.pdf"},
+        {name:"สังคม วัฒนธรรม และจริยธรรม",subjectKey:"social",units:300}
+      ],
+      "paid-civil-service": [
+        {name:"การคิดวิเคราะห์",subjectKey:"reasoning",units:500},
+        {name:"ภาษาอังกฤษ",subjectKey:"english",units:500},
+        {name:"ความรู้และลักษณะการเป็นข้าราชการที่ดี",subjectKey:"reasoning",units:500}
       ],
       "paid-tgat-tpat": [
         {name:"TGAT1 การสื่อสารภาษาอังกฤษ",subjectKey:"english",pdfUrl:"ตัวอย่างtgat1.pdf",previewImages:[]},
@@ -2181,14 +2222,16 @@
     const PREVIEW_SETTINGS = {hoverInterval:2200}; // หน่วยมิลลิวินาที: 2200 = 2.2 วินาที
 
 
-    const SUBJECTS = {math:"คณิตศาสตร์",science:"วิทยาศาสตร์",english:"ภาษาอังกฤษ",thai:"ภาษาไทย",social:"สังคมศึกษา",reasoning:"คิดวิเคราะห์",police:"ข้อสอบตำรวจ 6 วิชา",aptitude:"TGAT / TPAT",all:"คณิต วิทย์ อังกฤษ",Alevel:"math1 math2 eng science",T:"คิดวิเคราะห์ ข้าราชการที่ดี อังกฤษ"};
-    const GRADES = {p4:"ป.4",m1:"ม.1",m2:"ม.2",m3:"ม.3",m4:"ม.4",m5:"ม.5",m6:"ม.6",m13:"ม.ต้น",m46:"ม.ปลาย",secondary:"ม.ต้น–ม.ปลาย",a2b1:"A2–B1",teachers:"ครูและผู้สอนพิเศษ",entrance:"เข้ามหาวิทยาลัย",Te:"สอบราชการ",police:"สอบตำรวจ"};
+    const SUBJECTS = {math:"คณิตศาสตร์",science:"วิทยาศาสตร์",english:"ภาษาอังกฤษ",thai:"ภาษาไทย",social:"สังคมศึกษา",reasoning:"คิดวิเคราะห์",police:"ข้อสอบตำรวจ 7 วิชา",gp:"ข้อสอบ ก.พ. 3 วิชา",aptitude:"TGAT / TPAT",all:"คณิต วิทย์ อังกฤษ",Alevel:"math1 math2 eng science",T:"คิดวิเคราะห์ ข้าราชการที่ดี อังกฤษ"};
+    const GRADES = {p36:"ป.3–ป.6",p3:"ป.3",p4:"ป.4",p5:"ป.5",p6:"ป.6",m1:"ม.1",m2:"ม.2",m3:"ม.3",m4:"ม.4",m5:"ม.5",m6:"ม.6",m13:"ม.ต้น",m46:"ม.ปลาย",secondary:"ม.ต้น–ม.ปลาย",a2b1:"A2–B1",teachers:"ครูและผู้สอนพิเศษ",entrance:"เข้ามหาวิทยาลัย",Te:"ครูผู้ช่วย ภาค ก",gp:"ก.พ. ภาค ก",police:"สอบตำรวจ"};
     const GRADE_GROUPS = {
+      p36:["p3","p4","p5","p6"],
       m13:["m1","m2","m3"],
       m46:["m4","m5","m6"],
       secondary:["m1","m2","m3","m4","m5","m6"]
     };
     const gradeName = item => item.gradeLabel || GRADES[item.grade];
+    const productLabel = item => item.productKind==="book"?"ไฟล์หนังสือ":"ชุดข้อสอบ";
     const ICONS = {math:"grid",science:"science",english:"english",reasoning:"logic",thai:"thai",social:"social",police:"police",aptitude:"aptitude"};
     const state = {mode:"all",query:"",subject:"all",grade:"all",sort:"latest"};
     const $ = id => document.getElementById(id);
@@ -2217,7 +2260,11 @@
     function cardArt(item){
       const cover=safeUrl(item.coverUrl);
       const sticker=item.type==="paid"?`<div class="book-sticker">${formatQuantity(item)}<span>ดูรายละเอียดแยกวิชา</span></div>`:"";
-      if(cover) return `<div class="card-art ${esc(item.subject)}"><span class="card-art-label">${item.type==="free"?"FREE PDF":"EXAM SET"}</span><img src="${esc(cover)}" alt="${item.type==="free"?"หน้าตัวอย่าง":"ปก"} ${esc(item.title)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">${sticker}</div>`;
+      if(cover){
+        const artStyle=item.type==="free"?"worksheet-art":item.coverIsPoster?"poster-art":"";
+        const badge=item.coverIsPoster?"":`<span class="card-art-label">${item.type==="free"?"FREE PDF":"EXAM SET"}</span>`;
+        return `<div class="card-art ${esc(item.subject)} ${artStyle}">${badge}<img src="${esc(cover)}" alt="${item.type==="free"?"หน้าตัวอย่าง":"ปก"} ${esc(item.title)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">${item.coverIsPoster?"":sticker}</div>`;
+      }
       const glyph=ICONS[item.subject]||"book";
       if(item.type==="free") return `<div class="card-art ${esc(item.subject)} placeholder-art"><span class="card-art-label">WORKSHEET / PDF</span><div class="mini-sheet"><div class="paper-topline"></div><strong>${esc(item.title)}</strong><span>${esc(gradeName(item))} · ${esc(SUBJECTS[item.subject])}</span><div class="mini-sheet-line"></div>${icon(glyph)}<span>หัวข้อ: ${esc(item.topics?.[0]||"ฝึกทบทวน")}</span><div class="mini-sheet-line"></div><span class="sheet-foot">${item.downloadUrl?"พร้อมเปิดไฟล์ PDF":"เตรียมแนบไฟล์ PDF"}</span></div></div>`;
       const grade=item.bookLabel||(item.grade==="gp"?"ก.พ.":`เข้า ${GRADES[item.grade].replace("เข้า ","")}`);
@@ -2227,7 +2274,7 @@
     function card(item){
       const awaitingPdf=item.type==="free"&&!item.downloadUrl;
       const unitText=item.units==null?"รอเพิ่มไฟล์":formatQuantity(item);
-      return `<article class="resource-card">${cardArt(item)}<div class="card-body"><div class="tag-row"><span class="tag ${item.type}">${item.type==="free"?"แจกฟรี":"ชุดข้อสอบ"}</span>${awaitingPdf?'<span class="tag pending">รอเพิ่ม PDF</span>':""}<span class="tag">${esc(SUBJECTS[item.subject])} · ${esc(gradeName(item))}</span></div><h3>${esc(item.title)}</h3><p class="card-description">${esc(item.description)}</p><div class="card-meta"><span>${icon("file")}${unitText}</span><span>${icon("book")}${esc(item.level)}</span></div><div class="card-bottom">${item.type==="free"?(awaitingPdf?`<span class="pending-price">${icon("file")}ยังไม่แนบ PDF</span>`:`<span class="free-price">${icon("check")}ดาวน์โหลดฟรี</span>`):`<span class="price">฿${item.price}<small>/ ${esc(item.priceUnit||"วิชา")}</small></span>`}<button class="button ${item.type==="free"?"secondary":"primary"} small" data-open="${esc(item.id)}" aria-label="ดูรายละเอียด ${esc(item.title)}">${item.type==="free"?"ดูใบงาน":"ดูรายละเอียด"}${icon("arrow")}</button></div></div></article>`;
+      return `<article class="resource-card">${cardArt(item)}<div class="card-body"><div class="tag-row"><span class="tag ${item.type}">${item.type==="free"?"แจกฟรี":productLabel(item)}</span>${awaitingPdf?'<span class="tag pending">รอเพิ่ม PDF</span>':""}<span class="tag">${esc(SUBJECTS[item.subject])} · ${esc(gradeName(item))}</span></div><h3>${esc(item.title)}</h3><p class="card-description">${esc(item.description)}</p><div class="card-meta"><span>${icon("file")}${unitText}</span><span>${icon("book")}${esc(item.level)}</span></div><div class="card-bottom">${item.type==="free"?(awaitingPdf?`<span class="pending-price">${icon("file")}ยังไม่แนบ PDF</span>`:`<span class="free-price">${icon("check")}ดาวน์โหลดฟรี</span>`):`<span class="price">฿${item.price}<small>/ ${esc(item.priceUnit||"วิชา")}</small></span>`}<button class="button ${item.type==="free"?"secondary":"primary"} small" data-open="${esc(item.id)}" aria-label="ดูรายละเอียด ${esc(item.title)}">${item.type==="free"?"ดูใบงาน":"ดูรายละเอียด"}${icon("arrow")}</button></div></div></article>`;
     }
 
     function matchesGrade(itemGrade, selectedGrade){
@@ -2329,6 +2376,10 @@
       }));
     }
 
+    function orderMessage(item,choice=""){
+      return `สนใจ${item.title}${choice?" "+choice:""} ราคา ${item.price} บาท/${item.priceUnit||"วิชา"} ขอสอบถามรายละเอียดและวิธีสั่งซื้อค่ะ/ครับ`;
+    }
+
     function initPreview(item,subjects){
       cleanupPreview();
       const controller=new AbortController();
@@ -2402,11 +2453,11 @@
         imageSources=hasSamples?subject.previewImages:(cover?[cover]:[]);
         slideIndex=0;
         $("preview-subject-title").textContent=subject.name;
-        // ราคารายวิชา: คัดลอกแล้วได้ชื่อวิชาที่เลือกจริง (ชุดตำรวจคิดราคาทั้งชุด)
         const orderText=$("order-message");
-        if(orderText) {
-          const which=item.priceUnit==="วิชา"&&subjects.length>1?` วิชา${subject.name}`:"";
-          orderText.value=`สนใจ${item.title}${which} ราคา ${item.price} บาท/${item.priceUnit||"วิชา"} ขอสอบถามรายละเอียดและวิธีสั่งซื้อค่ะ/ครับ`;
+        if(orderText){
+          const edition=$("book-edition")?.value;
+          const subjectChoice=(item.priceUnit||"วิชา")==="วิชา"&&subjects.length>1?`วิชา${subject.name}`:"";
+          orderText.value=orderMessage(item,edition||subjectChoice);
         }
         document.querySelectorAll("[data-subject-card]").forEach((card,i)=>{
           card.classList.toggle("active",i===activeSubject);
@@ -2442,7 +2493,7 @@
             </div>
             ${imageSources.length>1?`<div class="carousel-dots" aria-label="เลือกภาพตัวอย่าง">${imageSources.map((_,index)=>`<button class="carousel-dot ${index===0?"active":""}" type="button" data-carousel-dot="${index}" aria-label="ดูภาพที่ ${index+1}" aria-current="${index===0}"></button>`).join("")}</div><div class="carousel-counter"><span data-carousel-current>1</span> / ${imageSources.length}</div><p class="carousel-help">วางเมาส์เพื่อเปลี่ยนภาพอัตโนมัติ • เลื่อนขึ้น–ลงเพื่ออ่าน • ใช้ลูกศรหรือปัดซ้าย–ขวาได้</p>`:""}
           </div>`;
-          $("preview-caption").textContent=hasSamples?"ภาพตัวอย่าง • "+subject.name:cover?"ปกชุด • ยังไม่ได้เพิ่มภาพตัวอย่างแยกวิชานี้":"ยังไม่ได้เพิ่มภาพตัวอย่างวิชานี้";
+          $("preview-caption").textContent=hasSamples?"ภาพตัวอย่าง • "+subject.name:item.coverIsPoster?"ภาพรวม"+productLabel(item):cover?"ปกชุด • ยังไม่ได้เพิ่มภาพตัวอย่างแยกวิชานี้":"ยังไม่ได้เพิ่มภาพตัวอย่างวิชานี้";
           setExternal("","");
           showSlide(0);
         }
@@ -2470,6 +2521,9 @@
           selectSubject(index,"pdf");
           if(matchMedia("(max-width: 900px)").matches)viewer.scrollIntoView({behavior:reduceMotion.matches?"instant":"smooth",block:"start"});
         });
+      });
+      listen($("book-edition"),"change",event=>{
+        $("order-message").value=orderMessage(item,event.target.value);
       });
       listen(imageTab,"click",()=>selectSubject(activeSubject,"images"));
       listen(pdfTab,"click",()=>selectSubject(activeSubject,"pdf"));
@@ -2530,25 +2584,35 @@
       cleanupPreview();
       const subjects=previewSubjects(item);
       const download=safeUrl(item.downloadUrl);
-      const message=`สนใจ${item.title} ราคา ${item.price} บาท/${item.priceUnit||"วิชา"} ขอสอบถามรายละเอียดและวิธีสั่งซื้อค่ะ/ครับ`;
-      const subjectOptions=item.type==="paid"?`<section class="subject-section" aria-labelledby="subject-heading">
+      const isBook=item.productKind==="book";
+      const hasSubjectPreviews=subjects.some(subject=>subject.pdfUrl||subject.previewImages.length);
+      const message=orderMessage(item);
+      const editionOptions=isBook?`<section class="subject-section">
+        <label for="book-edition"><strong>เลือกชั้นและเทอม</strong></label>
+        <select class="select-control" id="book-edition">${item.editions.map(edition=>`<option>${esc(edition)}</option>`).join("")}</select>
+      </section>`:"";
+      const subjectOptions=item.type==="paid"&&!isBook?(hasSubjectPreviews||!item.coverIsPoster?`<section class="subject-section" aria-labelledby="subject-heading">
         <h3 id="subject-heading">เลือกดูตัวอย่างแต่ละวิชา</h3>
-        <p>วางเมาส์หรือกดชื่อวิชาเพื่อดูภาพ • กด “ดู PDF” เพื่ออ่านไฟล์ตัวอย่าง</p>
+        <p>กดชื่อวิชาเพื่อดูภาพ หรือกด “ดู PDF” เพื่ออ่านไฟล์ตัวอย่าง</p>
         <div class="subject-options">${subjects.map((subject,index)=>`<div class="subject-card ${index===0?"active":""}" data-subject-card>
-          <button class="subject-select" type="button" data-select-subject="${index}" aria-pressed="${index===0}" aria-controls="preview-viewer">${icon(ICONS[subject.subjectKey]||"book")}<span><strong>${esc(subject.name)}</strong><small>${subject.previewImages.length?subject.previewImages.length+" ภาพตัวอย่าง":"ยังไม่มีภาพตัวอย่าง"}${subject.pdfUrl?" · มี PDF":" · ยังไม่มี PDF"}</small></span></button>
+          <button class="subject-select" type="button" data-select-subject="${index}" aria-pressed="${index===0}" aria-controls="preview-viewer">${icon(ICONS[subject.subjectKey]||"book")}<span><strong>${esc(subject.name)}</strong><small>${subject.units?`${subject.units} ข้อ · `:""}${subject.previewImages.length?subject.previewImages.length+" ภาพตัวอย่าง":"ภาพปกชุด"}${subject.pdfUrl?" · มี PDF":""}</small></span></button>
           <button class="subject-pdf" type="button" data-subject-pdf="${index}" aria-label="ดู PDF ตัวอย่าง ${esc(subject.name)}" ${subject.pdfUrl?"":"disabled"}>ดู PDF</button>
         </div>`).join("")}</div>
-      </section>`:"";
+      </section>`:`<section class="subject-section" aria-labelledby="subject-heading">
+        <h3 id="subject-heading">วิชาในชุด</h3>
+        <ul class="product-details-list">${subjects.map(subject=>`<li>${esc(subject.name)} · ${subject.units} ข้อ</li>`).join("")}</ul>
+      </section>`):"";
+      const details=item.details?`<ul class="product-details-list">${item.details.map(detail=>`<li>${esc(detail)}</li>`).join("")}</ul>`:"";
       $("dialog-content").innerHTML=`<div class="dialog-preview" id="preview-viewer" role="region" aria-label="ตัวอย่างขนาดใหญ่">
-        <div class="preview-heading"><div><p class="preview-eyebrow">${item.type==="free"?"WORKSHEET PREVIEW":"SUBJECT PREVIEW"}</p><h3 id="preview-subject-title"></h3></div>${icon("book")}</div>
+        <div class="preview-heading"><div><p class="preview-eyebrow">${item.type==="free"?"WORKSHEET PREVIEW":item.coverIsPoster?"ภาพตัวอย่างสินค้า":"SUBJECT PREVIEW"}</p><h3 id="preview-subject-title"></h3></div>${icon("book")}</div>
         <div class="preview-views" role="group" aria-label="รูปแบบตัวอย่าง">
           <button class="preview-view" id="preview-images-button" type="button" aria-pressed="true">ภาพตัวอย่าง</button>
-          <button class="preview-view" id="preview-pdf-button" type="button" aria-pressed="false">${item.type==="free"?"ดู PDF ใบงาน":"PDF ตัวอย่าง"}</button>
+          <button class="preview-view" id="preview-pdf-button" type="button" aria-pressed="false"${item.coverIsPoster&&!hasSubjectPreviews?" hidden":""}>${item.type==="free"?"ดู PDF ใบงาน":"PDF ตัวอย่าง"}</button>
           <a class="preview-external" id="preview-external" target="_blank" rel="noopener noreferrer" hidden></a>
         </div>
         <div class="preview-panel" id="preview-media"></div><p class="preview-label" id="preview-caption"></p>
-      </div><div class="dialog-details"><div class="tag-row"><span class="tag ${item.type}">${item.type==="free"?"ใบงานฟรี":"ชุดข้อสอบ"}</span><span class="tag">${item.type==="paid"?subjects.length+" วิชา":esc(SUBJECTS[item.subject])}</span></div><h2 id="dialog-title">${esc(item.title)}</h2><p class="dialog-description">${esc(item.description)}</p>
-        ${subjectOptions}<div class="detail-facts"><div class="fact"><span>ระดับชั้น</span>${esc(gradeName(item))}</div><div class="fact"><span>ระดับความยาก</span>${esc(item.level)}</div><div class="fact"><span>จำนวน</span>${item.units==null?"ยังไม่ระบุ":formatQuantity(item)}</div><div class="fact"><span>รูปแบบไฟล์</span>${item.type==="free"&&!download?"PDF (รอแนบไฟล์)":"PDF"}</div></div><div class="dialog-price">${item.type==="free"?"ฟรี":`฿${item.price} <small>/ ${esc(item.priceUnit||"วิชา")}</small>`}</div><div class="dialog-actions">${item.type==="free"?(download?`<a class="button primary" href="${esc(download)}" target="_blank" rel="noopener noreferrer">${icon("download")}เปิดไฟล์ PDF</a>`:`<button class="button primary" disabled>${icon("download")}ดาวน์โหลด PDF</button>`):`<a class="button line" href="${esc(lineUrl)}" target="_blank" rel="noopener noreferrer">${icon("chat")}สั่งซื้อ LINE</a><a class="button facebook" href="${esc(CONFIG.facebookUrl)}" target="_blank" rel="noopener noreferrer">${icon("facebook")}สั่งซื้อ Facebook</a><button class="button secondary" id="copy-order">${icon("copy")}คัดลอกชื่อชุด</button>`}</div><p class="dialog-footnote">${item.type==="free"?(download?"เปิดไฟล์ PDF เพื่อบันทึกหรือพิมพ์ใบงาน":"รายการตัวอย่างนี้ยังไม่ได้เพิ่มไฟล์ PDF"):`คัดลอกข้อความด้านล่าง แล้วส่งให้ร้านใน LINE หรือ Facebook`}</p>${item.type==="paid"?`<textarea class="order-message" id="order-message" readonly aria-label="ข้อความสั่งซื้อ">${esc(message)}</textarea>`:""}</div>`;
+      </div><div class="dialog-details"><div class="tag-row"><span class="tag ${item.type}">${item.type==="free"?"ใบงานฟรี":productLabel(item)}</span><span class="tag">${item.type==="paid"&&!isBook?subjects.length+" วิชา":esc(SUBJECTS[item.subject])}</span></div><h2 id="dialog-title">${esc(item.title)}</h2><p class="dialog-description">${esc(item.description)}</p>
+        ${details}${editionOptions}${subjectOptions}<div class="detail-facts"><div class="fact"><span>ระดับชั้น</span>${esc(gradeName(item))}</div><div class="fact"><span>${item.coverIsPoster&&!isBook?"แนวข้อสอบ":"ระดับความยาก"}</span>${esc(item.level)}</div><div class="fact"><span>จำนวน</span>${item.units==null?"ยังไม่ระบุ":formatQuantity(item)}</div><div class="fact"><span>รูปแบบไฟล์</span>${item.type==="free"&&!download?"PDF (รอแนบไฟล์)":"PDF"}</div></div><div class="dialog-price">${item.type==="free"?"ฟรี":`฿${item.price} <small>/ ${esc(item.priceUnit||"วิชา")}</small>`}</div><div class="dialog-actions">${item.type==="free"?(download?`<a class="button primary" href="${esc(download)}" target="_blank" rel="noopener noreferrer">${icon("download")}เปิดไฟล์ PDF</a>`:`<button class="button primary" disabled>${icon("download")}ดาวน์โหลด PDF</button>`):`<a class="button line" href="${esc(lineUrl)}" target="_blank" rel="noopener noreferrer">${icon("chat")}สั่งซื้อ LINE</a><a class="button facebook" href="${esc(CONFIG.facebookUrl)}" target="_blank" rel="noopener noreferrer">${icon("facebook")}สั่งซื้อ Facebook</a><button class="button secondary" id="copy-order">${icon("copy")}คัดลอกชื่อชุด</button>`}</div><p class="dialog-footnote">${item.type==="free"?(download?"เปิดไฟล์ PDF เพื่อบันทึกหรือพิมพ์ใบงาน":"รายการตัวอย่างนี้ยังไม่ได้เพิ่มไฟล์ PDF"):`คัดลอกข้อความด้านล่าง แล้วส่งให้ร้านใน LINE หรือ Facebook`}</p>${item.type==="paid"?`<textarea class="order-message" id="order-message" readonly aria-label="ข้อความสั่งซื้อ">${esc(message)}</textarea>`:""}</div>`;
       initPreview(item,subjects);
       const copy=$("copy-order");
       if(copy)copy.addEventListener("click",async()=>{
